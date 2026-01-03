@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admission Result</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-title">Dragon Group of Schools</div>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+    </div>
+</nav>
+
+<div class="result-container fade-in">
+
+    <!-- Welcome -->
+    <div class="section welcome-card">
+        <h1 class="welcome-heading">👋 Hello {{ data.name }}!</h1>
+        <p>Thank you for your interest in Dragon Group of Schools.</p>
+    </div>
+
+    <!-- Admission Status -->
+    <div class="section level-card">
+        <h2>📚 Admission Status</h2>
+        <p>{{ data.message }}</p>
+        {% if data.level in ["University", "High School", "School"] %}
+            <p>💰 Fee: {{ data.fee }}</p>
+        {% elif data.level == "Too Old" %}
+            <p>❌ Currently, we do not have programs for your age group.</p>
+        {% elif data.level == "Too Young" %}
+            <p>⏳ You are too young to apply. Please check back later.</p>
+        {% endif %}
+    </div>
+
+    <!-- Document Submission (simulated) -->
+    {% if data.level in ["University", "High School", "School"] %}
+    <div class="section resume-card">
+        <h2>📧 Submit Your {{ data.request_doc }}</h2>
+        <p>Enter your email and attach your {{ data.request_doc }} (for testing, email will be sent automatically):</p>
+        <form id="resumeForm">
+            <input type="email" id="userEmail" value="{{ data.email }}" placeholder="Your Email" required style="padding:8px; width:80%; margin-bottom:10px;"><br>
+            <input type="file" id="userResume" required style="margin-bottom:10px;"><br>
+            <button type="submit" class="submit-btn">✅ Submit {{ data.request_doc }}</button>
+        </form>
+        <div id="successMessage" class="fade-in" style="display:none; margin-top:20px; font-size:18px; font-weight:500; padding:15px; background:#e0f7fa; border-radius:10px;">
+            🎉 Your {{ data.request_doc }} has been received! You are selected for further discussion.  
+            📍 Campus Address: 2303 Tomcat House, Lakeview Drive, Tomlin, Neverland. Please come meet us!
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Applicant Decision -->
+    <div class="section join-card no-response-card">
+        <h2>📝 Your Decision</h2>
+        {% if data.ans == "Yes" %}
+            <p>🎉 Amazing! You are interested in joining us. We can't wait to welcome you to our campus!</p>
+        {% else %}
+            <p>🙁 We understand your decision and appreciate your honesty.</p>
+            {% if data.reason %}
+                <p>🗣️ Reason you shared: <em>{{ data.reason }}</em></p>
+            {% endif %}
+            <p>💡 Don't worry! We will continue improving our programs and hope to see you in the future.</p>
+        {% endif %}
+    </div>
+
+    <!-- Address -->
+    <div class="section address-card">
+        <h2>📍 Campus Address</h2>
+        <p>
+            2303 Tomcat House<br>
+            Lakeview Drive<br>
+            Tomlin, Neverland
+        </p>
+    </div>
+
+    <!-- Back Button -->
+    <div class="section">
+        <a href="/" class="btn">⬅ Back to Home</a>
+    </div>
+
+</div>
+
+<script>
+const resumeForm = document.getElementById("resumeForm");
+const successMsg = document.getElementById("successMessage");
+
+resumeForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    resumeForm.style.display = "none";
+    setTimeout(() => {
+        successMsg.style.display = "block";
+    }, 5000);
+});
+</script>
+
+</body>
+</html>
